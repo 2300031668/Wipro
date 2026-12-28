@@ -1,0 +1,11 @@
+ORBIT LMS  |  JAVA FULL STACK CAPSTONE
+
+1. Extract the folder and install JDK 17 or newer.
+2. On Windows, double-click Start.bat. On macOS or Linux run sh start.sh.
+3. Open http://127.0.0.1:8080 and choose Student.
+4. Follow docs/EVALUATION.md to test all three roles.
+5. Stop the application with Ctrl+C in its terminal.
+
+README.md contains the module map and test commands.
+ARCHITECTURE.md explains the service boundaries and API.
+docs/DEPLOYMENT.md covers optional Render hosting.

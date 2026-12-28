@@ -1,0 +1,24 @@
+ORBIT     /     JAVA LAB     /     METHODS
+
+A method packages a reusable operation.
+
+    static int square(int x) {
+        return x * x;
+    }
+
+Read the declaration from left to right.
+
+    static        Call this method without creating an object.
+    int           The method returns an integer.
+    square        This is the method name.
+    int x         One parameter of type int, named x.
+
+Practice
+1. Copy the method into a class named Practice.
+2. Add a main method and print square(-3), square(0) and square(5).
+3. Compare your results with 9, 0 and 25.
+4. Submit your implementation and one example call.
+
+Extension
+Explore how a large value can overflow an int. Try converting x to long
+before multiplying, and change the return type to long.

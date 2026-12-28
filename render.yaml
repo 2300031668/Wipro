@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: orbit-lms
+    runtime: docker
+    rootDir: WTN_Phase2_2300031668/Capstone_Project
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: ORBIT_ACCESS_KEY
+        generateValue: true
