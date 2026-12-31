@@ -1,0 +1,7 @@
+import React,{useState} from 'react';
+import {initialStudents,StudentList} from './components.jsx';
+import {calculateMarks} from './validation.js';
+export function Counter(){const [count,setCount]=useState(0);return <section><h2>Counter: {count}</h2><button onClick={()=>setCount(x=>x+1)}>Increment</button> <button onClick={()=>setCount(x=>x-1)}>Decrement</button> <button onClick={()=>setCount(0)}>Reset</button></section>}
+export function Search(){const [query,setQuery]=useState('');return <section><h2>Student search</h2><input placeholder="Search students" value={query} onChange={e=>setQuery(e.target.value)}/><StudentList students={initialStudents.filter(s=>s.studentName.toLowerCase().includes(query.toLowerCase()))}/></section>}
+export function MarksCalculator(){const [marks,setMarks]=useState(['','','']);const [result,setResult]=useState(null);return <section><h2>Marks calculator</h2><form onSubmit={e=>{e.preventDefault();try{setResult(calculateMarks(marks))}catch(err){setResult({error:err.message})}}}>{marks.map((m,i)=><label key={i}>Subject {i+1}<input type="number" min="0" max="100" value={m} onChange={e=>setMarks(old=>old.map((x,j)=>j===i?e.target.value:x))}/></label>)}<button>Calculate</button></form>{result&&<p>{result.error||('Total: '+result.total+' · Average: '+result.average.toFixed(2)+' · '+result.result)}</p>}</section>}
+export default function App(){return <main><h1>Props and state</h1><Search/><Counter/><MarksCalculator/></main>}
