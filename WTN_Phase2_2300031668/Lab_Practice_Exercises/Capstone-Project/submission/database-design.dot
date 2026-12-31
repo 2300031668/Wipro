@@ -1,0 +1,8 @@
+digraph ER {
+ graph [rankdir=LR,bgcolor=white,pad=.25,nodesep=.55,ranksep=.75,fontname="Arial",labelloc=t,label="Database design — independent service schemas",fontsize=22];
+ node [shape=record,style=filled,fillcolor="#edf4fa",color="#35576f",fontname=Arial];edge [fontname=Arial,fontsize=10,color="#567080"];
+ subgraph cluster_student {label="student_service_db";color="#abc7d6";students[label="{students|PK student_id : BIGINT\lstudent_name : VARCHAR\ldepartment : VARCHAR\lemail : UNIQUE VARCHAR\lmarks : INT\l}"];}
+ subgraph cluster_course {label="course_service_db";color="#abc7d6";courses[label="{courses|PK course_id : BIGINT\lcourse_name : VARCHAR\lcode : UNIQUE VARCHAR\lcredits : INT\l}"];}
+ subgraph cluster_marks {label="marks_service_db";color="#abc7d6";marks[label="{marks|PK mark_id : BIGINT\lstudent_id : BIGINT\lcourse_id : BIGINT\lscore : INT\l}"];notifications[label="{registration_notifications|PK student_id : BIGINT\lmessage : VARCHAR\l}"];}
+ marks->students[style=dashed,label="logical reference"];marks->courses[style=dashed,label="logical reference"];notifications->students[style=dashed,label="event-derived ID"];
+}

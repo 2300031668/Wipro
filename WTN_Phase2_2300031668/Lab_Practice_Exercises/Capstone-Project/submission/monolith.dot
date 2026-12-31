@@ -1,0 +1,9 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=.25,labelloc=t,label="Student Management — monolithic architecture",fontname=Arial,fontsize=22];
+ node [shape=box,style="rounded,filled",fillcolor="#eaf3f8",fontname=Arial,color="#35576f"];edge [fontname=Arial,color="#456779"];
+ frontend[label="React / Angular / Postman"];
+ subgraph cluster_app {label="Single Spring Boot deployment :8080";style=rounded;color="#7b93a6";rest[label="REST controllers"];student[label="Student service"];course[label="Course module"];marks[label="Marks module"];department[label="Department module"];repo[label="JPA repositories"];rest->student;rest->course;rest->marks;rest->department;student->department;student->course;marks->student;marks->course;student->repo;course->repo;marks->repo;department->repo;}
+ db[shape=cylinder,label="MySQL studentdb
+Students · Departments · Address
+Courses · Marks · Join table",fillcolor="#f4f0ff"];frontend->rest;repo->db;
+}

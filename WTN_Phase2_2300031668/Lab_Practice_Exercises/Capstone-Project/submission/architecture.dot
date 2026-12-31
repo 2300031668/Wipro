@@ -1,0 +1,20 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=0.25,nodesep=0.42,ranksep=0.55,fontname="Arial",labelloc=t,label="Student Management — microservices architecture",fontsize=22];
+ node [shape=box,style="rounded,filled",fontname="Arial",color="#35576f",fillcolor="#eaf3f8",margin="0.18,0.10"]; edge [fontname="Arial",fontsize=10,color="#456779"];
+ client [label="React capstone
+JWT in memory",fillcolor="#d4ede5"]; gateway [label="API Gateway :8088
+/api/* routing"]; registry [label="Eureka :8761
+Service registry",fillcolor="#fff2d7"];
+ student [label="Student :8081
+Registration + JWT auth
+Feign + circuit breaker"]; course [label="Course :8082
+Course CRUD"]; marks [label="Marks :8083
+Marks + notifications"];
+ sd [shape=cylinder,label="student_service_db",fillcolor="#f4f0ff"]; cd [shape=cylinder,label="course_service_db",fillcolor="#f4f0ff"]; md [shape=cylinder,label="marks_service_db",fillcolor="#f4f0ff"];
+ kafka [label="Kafka :9092
+student-events",fillcolor="#fff2d7"];
+ client->gateway [label="REST / Bearer"];gateway->student;gateway->course;gateway->marks;
+ gateway->registry [style=dashed,label="discover"];student->registry [style=dashed];course->registry [style=dashed];marks->registry [style=dashed];
+ student->course [label="Feign / LB",color="#0f766e"];student->sd;course->cd;marks->md;student->kafka [label="publish",color="#a15a10"];kafka->marks [label="consume",color="#a15a10"];
+ {rank=same;student;course;marks} {rank=same;sd;cd;md;kafka}
+}
