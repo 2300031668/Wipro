@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {server} from './server.mjs';
+test('JSON server list and not found',async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));try{const url='http://127.0.0.1:'+server.address().port;const list=await fetch(url+'/students');assert.equal(list.status,200);assert.equal((await list.json()).length,2);assert.equal((await fetch(url+'/students/99')).status,404)}finally{await new Promise(resolve=>server.close(resolve))}});

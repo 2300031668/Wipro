@@ -1,0 +1,13 @@
+import React,{useEffect,useState} from 'react';
+import {request} from './api.js';import {validateStudent} from './validation.js';
+const empty={studentName:'',department:'',email:'',marks:''};
+export default function App(){
+ const [rows,setRows]=useState([]),[form,setForm]=useState(empty),[id,setId]=useState(null),[query,setQuery]=useState(''),[loading,setLoading]=useState(true),[error,setError]=useState(''),[issues,setIssues]=useState({});
+ async function refresh(){setLoading(true);setError('');try{setRows(await request('/students'))}catch(e){setError(e.message)}finally{setLoading(false)}}
+ useEffect(()=>{refresh()},[]);
+ function edit(s){setId(s.studentId);setForm({studentName:s.studentName,email:s.email,department:s.department,marks:s.marks});setIssues({})}
+ function reset(){setId(null);setForm(empty);setIssues({})}
+ async function submit(e){e.preventDefault();const errors=validateStudent(form);setIssues(errors);if(Object.keys(errors).length)return;try{await request('/students'+(id?'/'+id:''),{method:id?'PUT':'POST',body:{...form,marks:Number(form.marks)}});reset();await refresh()}catch(err){setError(err.message)}}
+ async function remove(id){try{await request('/students/'+id,{method:'DELETE'});await refresh()}catch(err){setError(err.message)}}
+ return <main><h1>Student REST integration</h1><section><h2>{id?'Update student':'Register student'}</h2><form onSubmit={submit}>{Object.keys(empty).map(k=><label key={k}>{k}<input type={k==='marks'?'number':k==='email'?'email':'text'} min={k==='marks'?0:undefined} max={k==='marks'?100:undefined} value={form[k]} onChange={e=>setForm({...form,[k]:e.target.value})}/>{issues[k]&&<small className="error">{issues[k]}</small>}</label>)}<button>Save</button><button type="button" className="secondary" onClick={reset}>Cancel</button></form></section><section><h2>Student list</h2><input placeholder="Search students" value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={refresh}>Refresh</button>{loading&&<p>Loading…</p>}{error&&<p role="alert" className="error">{error}</p>}<div className="table-scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Email</th><th>Marks</th><th>Actions</th></tr></thead><tbody>{rows.filter(s=>Object.values(s).join(' ').toLowerCase().includes(query.toLowerCase())).map(s=><tr key={s.studentId}><td>{s.studentId}</td><td>{s.studentName}</td><td>{s.department}</td><td>{s.email}</td><td>{s.marks}</td><td><button onClick={()=>edit(s)}>Edit</button> <button className="danger" onClick={()=>remove(s.studentId)}>Delete</button></td></tr>)}</tbody></table></div></section></main>
+}

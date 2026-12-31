@@ -1,0 +1,12 @@
+{
+  "name": "typescript-labs",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/student.js"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4"
+  }
+}
